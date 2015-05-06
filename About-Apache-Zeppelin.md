@@ -34,6 +34,11 @@ bin/zeppelin-daemon.sh stop
 
 See a first minimal notebook below
 
+## Running Zeppelin in EMR
+TODO
+In the mailing list I was suggested to use `mvn clean install -DskipTests -Pspark-1.3 -Dspark.version=1.3.1 -Phadoop-2.4 -Dhadoop.version=2.4.0`. It seems recompilation it's required anyway
+
+
 # A first sample notebook
 First paragraph
 ```scala
