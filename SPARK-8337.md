@@ -22,7 +22,7 @@ sc = SparkContext("local[5]", "Hello Spark")
 ```
 
 ## TODOs
-* If an adaptation of [the trick of casting to HasOffsetRanges](https://spark.apache.org/docs/latest/streaming-kafka-integration.html#tab_scala_2) could be a first quick solution, but [the original thread](http://apache-spark-developers-list.1001551.n3.nabble.com/Re-Spark-1-4-Python-API-for-getting-Kafka-offsets-in-direct-mode-tt12714.html) suggests that is not so easy in Python, investigate a bit. We could use [this example](https://github.com/juanrh/data42/blob/master/spark13_playground/src/main/scala/com/github/juanrh/spark_kafka/KafkaDirectGetOffsetExample.scala) in Scala as a guide. Note `KafkaUtilsPythonHelper` is defined in `git/spark/python/external/kafka/src/main/scala/org/apache/spark/streaming/kafka/KafkaUtils.scala` and defines `def createOffsetRange`, which is used from `class OffsetRange(object)` at `git/spark/python/pyspark/streaming/kafka.py`
+* If an adaptation of [the trick of casting to HasOffsetRanges](https://spark.apache.org/docs/latest/streaming-kafka-integration.html#tab_scala_2) could be a first quick solution, but [the original thread](http://apache-spark-developers-list.1001551.n3.nabble.com/Re-Spark-1-4-Python-API-for-getting-Kafka-offsets-in-direct-mode-tt12714.html) suggests that is not so easy in Python, investigate a bit. We could use [this example](https://github.com/juanrh/data42/blob/master/spark13_playground/src/main/scala/com/github/juanrh/spark_kafka/KafkaDirectGetOffsetExample.scala) in Scala as a guide. Note `KafkaUtilsPythonHelper` is defined in `git/spark/python/external/kafka/src/main/scala/org/apache/spark/streaming/kafka/KafkaUtils.scala` and defines `def createOffsetRange`, which is used from `class OffsetRange(object)` at `git/spark/python/pyspark/streaming/kafka.py`. So it looks like that should work ok. 
 
 If this works notify to both the issue and the mailing list
 
@@ -101,10 +101,10 @@ def createDirectStream(
 
 ```
 
-What is missing one of the methods related to Kafka direct API from `git/spark/python/external/kafka/src/main/scala/org/apache/spark/streaming/kafka/KafkaUtils.scala`
+What is missing are two of the methods related to Kafka direct API from `git/spark/python/external/kafka/src/main/scala/org/apache/spark/streaming/kafka/KafkaUtils.scala`. Although only 2 methods appear in [the documentation](http://spark.apache.org/docs/latest/api/scala/index.html#org.apache.spark.streaming.kafka.KafkaUtils$) we have 3 methods in the code
 
 ```scala
-  def createDirectStream[
+def createDirectStream[
     K: ClassTag,
     V: ClassTag,
     KD <: Decoder[K]: ClassTag,
@@ -116,7 +116,7 @@ What is missing one of the methods related to Kafka direct API from `git/spark/p
       messageHandler: MessageAndMetadata[K, V] => R
   ): InputDStream[R] 
 
- def createDirectStream[
+def createDirectStream[
     K: ClassTag,
     V: ClassTag,
     KD <: Decoder[K]: ClassTag,
@@ -126,9 +126,9 @@ What is missing one of the methods related to Kafka direct API from `git/spark/p
       kafkaParams: Map[String, String],
       topics: Set[String],
       messageHandler: MessageAndMetadata[K, V] => R
-  ): InputDStream[R] 
+  ): InputDStream[R]
 
-  def createDirectStream[
+def createDirectStream[
     K: ClassTag,
     V: ClassTag,
     KD <: Decoder[K]: ClassTag,
@@ -137,25 +137,22 @@ What is missing one of the methods related to Kafka direct API from `git/spark/p
       kafkaParams: Map[String, String],
       topics: Set[String]
   ): InputDStream[(K, V)] 
+```
 
----
- def createDirectStream[
-    K: ClassTag,V: ClassTag,
-    KD <: Decoder[K]: ClassTag, VD <: Decoder[V]: ClassTag,
-    R: ClassTag] (
-      ssc: StreamingContext,
-      kafkaParams: Map[String, String],
-      fromOffsets: Map[TopicAndPartition, Long],
-      messageHandler: MessageAndMetadata[K, V] => R
-  )
+Note the second one looks the same as the new intermediate method proposed in [SPARK-6714](https://github.com/apache/spark/pull/5367)
 
- def createDirectStream[
-    K: ClassTag, V: ClassTag,
-    KD <: Decoder[K]: ClassTag, VD <: Decoder[V]: ClassTag,
+```scala
+def createDirectStream[
+    K: ClassTag,
+    V: ClassTag,
+    KD <: Decoder[K]: ClassTag,
+    VD <: Decoder[V]: ClassTag,
     R: ClassTag] (
       ssc: StreamingContext,
       kafkaParams: Map[String, String],
       topics: Set[String],
       messageHandler: MessageAndMetadata[K, V] => R
-  )
+  ): InputDStream[R]
 ```
+
+We could use [this example](https://github.com/juanrh/data42/blob/master/spark13_playground/src/main/scala/com/github/juanrh/spark_kafka/KafkaDirectGetOffsetPreciseExample.scala) in Scala to test this. 
