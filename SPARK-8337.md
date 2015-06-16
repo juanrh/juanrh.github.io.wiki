@@ -21,6 +21,10 @@ sc = SparkContext("local[5]", "Hello Spark")
 ...
 ```
 
+### Modifying the pyspark source
+For example 
+1. edit 
+
 ## TODOs
 * If an adaptation of [the trick of casting to HasOffsetRanges](https://spark.apache.org/docs/latest/streaming-kafka-integration.html#tab_scala_2) could be a first quick solution, but [the original thread](http://apache-spark-developers-list.1001551.n3.nabble.com/Re-Spark-1-4-Python-API-for-getting-Kafka-offsets-in-direct-mode-tt12714.html) suggests that is not so easy in Python, investigate a bit. We could use [this example](https://github.com/juanrh/data42/blob/master/spark13_playground/src/main/scala/com/github/juanrh/spark_kafka/KafkaDirectGetOffsetExample.scala) in Scala as a guide. Note `KafkaUtilsPythonHelper` is defined in `git/spark/python/external/kafka/src/main/scala/org/apache/spark/streaming/kafka/KafkaUtils.scala` and defines `def createOffsetRange`, which is used from `class OffsetRange(object)` at `git/spark/python/pyspark/streaming/kafka.py`. So it looks like that should work ok. 
 
