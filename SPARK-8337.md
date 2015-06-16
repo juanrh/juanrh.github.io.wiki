@@ -2,7 +2,7 @@ See issue [here](https://issues.apache.org/jira/browse/SPARK-8337), and original
 
 ## Building and testing pyspark kafka utils
 First [compile spark](https://github.com/juanrh/devops/wiki/Compiling-and-developing-with-the-Spark-source). 
-PySpark tests are runned from `git/spark/python` with `./run-tests`. 
+PySpark tests are runned from `git/spark/python` with `./run-tests`. Also check how to modify pyspark in that reference. 
 
 For development remember to add Py4J to the python path, a copy is in `git/spark/python/lib/py4j-0.8.2.1-src.zip`. The following code worked for Spark 1.2.1, even in windows
 
@@ -21,9 +21,6 @@ sc = SparkContext("local[5]", "Hello Spark")
 ...
 ```
 
-### Modifying the pyspark source
-For example 
-1. edit 
 
 ## TODOs
 * If an adaptation of [the trick of casting to HasOffsetRanges](https://spark.apache.org/docs/latest/streaming-kafka-integration.html#tab_scala_2) could be a first quick solution, but [the original thread](http://apache-spark-developers-list.1001551.n3.nabble.com/Re-Spark-1-4-Python-API-for-getting-Kafka-offsets-in-direct-mode-tt12714.html) suggests that is not so easy in Python, investigate a bit. We could use [this example](https://github.com/juanrh/data42/blob/master/spark13_playground/src/main/scala/com/github/juanrh/spark_kafka/KafkaDirectGetOffsetExample.scala) in Scala as a guide. Note `KafkaUtilsPythonHelper` is defined in `git/spark/python/external/kafka/src/main/scala/org/apache/spark/streaming/kafka/KafkaUtils.scala` and defines `def createOffsetRange`, which is used from `class OffsetRange(object)` at `git/spark/python/pyspark/streaming/kafka.py`. So it looks like that should work ok. 
