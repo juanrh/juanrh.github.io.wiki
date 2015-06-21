@@ -34,16 +34,18 @@ Note with Kitematic we don't have to handle the docker host anymore, but have to
 
  * `docker version`: minimum check that everything is working ok, as it checks the connection from client to server
  * Get IP of the docker server: `docker-machine env dev`, more on this [here](https://github.com/kitematic/kitematic/issues/345)
- * Launch a container: `docker run`
+ * Launch a container: `docker run`. The new container appears in Kitematic
    - `docker run -d -P --name web nginx`: `-d` for a daemon container that runs in the background, `-P` to publish the ports to the host running virtualbox, `--name web` gives it a logical name, `nginx` is the name of the docker image to run
  * Show running containers: `docker ps`
  * Show ports of a container: `docker port <container>`, e.g. `docker port web`. In the example above for running ngix
 ```bash
- bash-3.2$ docker port web
+bash-3.2$ docker port web
 443/tcp -> 0.0.0.0:32768
 80/tcp -> 0.0.0.0:32769
 ```
    together with `docker-machine env dev` returning `DOCKER_HOST="tcp://192.168.99.100:2376"`, implies that nginx is serving http at ```http://192.168.99.100:32769/```
+ * Stop a container: `docker stop <container>`, e.g. `docker stop web`. The status of the container changes in Kitematic
+ * Delete a container: `docker rm <container>`, e.g. `docker rm web`. The container disappears from Kitematic
 
 ## References
 * https://docs.docker.com/installation/mac/
