@@ -1,6 +1,24 @@
 # Docker on Mac OS
 Based on `boot2docker`, that launches a VirtualBox VM acting as the **Docker host** which runs the docker server and the containers. The docker client is Mac OS, that is also the VirtualBox host.  
 
+## Installation
+The [official instructions](https://docs.docker.com/installation/mac/) for MacOS work ok at the beginning, but after the first stop of the docker host running in virtual box with `boot2docker stop` then the docker client is not able anymore to connect to the docker server. The problem seems to be that the VirtualBox VM changes its IP on restart, and then the docker client cannot access the docker server running in the VM due to a certificate issue. 
+
+```
+ $ docker version
+Client version: 1.7.0
+Client API version: 1.19
+Go version (client): go1.4.2
+Git commit (client): 0baf609
+OS/Arch (client): darwin/amd64
+An error occurred trying to connect: Get https://192.168.59.103:2376/v1.19/version: x509: certificate is valid for 127.0.0.1, 10.0.2.15, not 192.168.59.103
+```
+
+Now I'm trying **Kitematic** instead of boot2docker as suggested in the official installation instructions. Download [Kitematic](https://kitematic.com/download/), copy it to the Dock and run it. That creates a VirtualBox VM called "dev"
+
+ - go to the Kitematic settings pressing the engine button at the bottom of the screen and select "Shut Down Linux VM on closing Kitematic". That shutdowns the VirtualBox VM when Kitematic is closed. That is important to be able to try our setting without trying to restart our computer, as otherwise Kitematic would leave the VM running all the time. That could be a good option when the devel environment is stabilized later
+ - press "**Docker CLI**" at the bottom of the screen to launch a terminal where the `docker` command can be executed as a docker client to access the docker server running in the docker host 
+
 ## Basic commands
 
  * Start and stop `boot2docker`, i.e. the corresponding VM that runs the Docker host
