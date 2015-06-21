@@ -20,7 +20,7 @@ Now I'm trying **Kitematic** instead of boot2docker as suggested in the official
  - press "**Docker CLI**" at the bottom of the screen to launch a terminal where the `docker` command can be executed as a docker client to access the docker server running in the docker host 
 
 ## Basic commands
-
+### For `boot2docker`
  * Start and stop `boot2docker`, i.e. the corresponding VM that runs the Docker host
 ```
 boot2docker start
@@ -28,6 +28,22 @@ boot2docker stop
 ```
  * get docker host IP. `echo $DOCKER_HOST`, if not defined run `eval "$(boot2docker shellinit)"`
  * setup env vars to access the docker server from the docker client `eval "$(boot2docker shellinit)"`. This is a **prerequisite** to interact with the docker server by issuing commands from the terminal
+
+### For `docker` used as client
+Note with Kitematic we don't have to handle the docker host anymore, but have to run the client using the "Docker CLI" button in the Kitematic GUI. 
+
+ * `docker version`: minimum check that everything is working ok, as it checks the connection from client to server
+ * Get IP of the docker server: `docker-machine env dev`, more on this [here](https://github.com/kitematic/kitematic/issues/345)
+ * Launch a container: `docker run`
+   - `docker run -d -P --name web nginx`: `-d` for a daemon container that runs in the background, `-P` to publish the ports to the host running virtualbox, `--name web` gives it a logical name, `nginx` is the name of the docker image to run
+ * Show running containers: `docker ps`
+ * Show ports of a container: `docker port <container>`, e.g. `docker port web`. In the example above for running ngix
+```bash
+ bash-3.2$ docker port web
+443/tcp -> 0.0.0.0:32768
+80/tcp -> 0.0.0.0:32769
+```
+   together with `docker-machine env dev` returning `DOCKER_HOST="tcp://192.168.99.100:2376"`, implies that nginx is serving http at ```http://192.168.99.100:32769/```
 
 ## References
 * https://docs.docker.com/installation/mac/
