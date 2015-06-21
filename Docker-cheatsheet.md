@@ -18,6 +18,7 @@ Now I'm trying **Kitematic** instead of boot2docker as suggested in the official
 
  - go to the Kitematic settings pressing the engine button at the bottom of the screen and select "Shut Down Linux VM on closing Kitematic". That shutdowns the VirtualBox VM when Kitematic is closed. That is important to be able to try our setting without trying to restart our computer, as otherwise Kitematic would leave the VM running all the time. That could be a good option when the devel environment is stabilized later
  - press "**Docker CLI**" at the bottom of the screen to launch a terminal where the `docker` command can be executed as a docker client to access the docker server running in the docker host 
+ - also note that we can use the virtual box setting to increase the resources (memory, cpu) for the VirtualBox VM for the Docker host. That VM is called "dev"
 
 ## Basic commands
 ### For `boot2docker`
@@ -33,7 +34,7 @@ boot2docker stop
 Note with Kitematic we don't have to handle the docker host anymore, but have to run the client using the "Docker CLI" button in the Kitematic GUI. 
 
  * Check docker is running ok: `docker version`: minimum check that everything is working ok, as it checks the connection from client to server
- * System info: `docker info`
+ * System info: `docker info`, shows memory and cpu of the machine running the docker server. With Kitematic this is also the VM running in VirtualBox, aka the Docker host. Note Kitematic is running boot2docker under the hood
  * Get IP of the docker server: `docker-machine env dev`, more on this [here](https://github.com/kitematic/kitematic/issues/345)
  * Launch a container: `docker run`. The new container appears in Kitematic
    - `docker run -d -P --name web nginx`: `-d` for a daemon container that runs in the background, `-P` to publish the ports to the host running virtualbox, `--name web` gives it a logical name, `nginx` is the name of the docker image to run
