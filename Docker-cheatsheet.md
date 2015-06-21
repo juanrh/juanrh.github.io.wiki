@@ -47,6 +47,7 @@ Note with Kitematic we don't have to handle the docker host anymore, but have to
  * Get IP of the docker server: `docker-machine env dev`, more on this [here](https://github.com/kitematic/kitematic/issues/345)
  * Launch a container: `docker run`. The new container appears in Kitematic
    - `docker run -d -P --name web nginx`: `-d` for a daemon container that runs in the background, `-P` to publish the ports to the host running virtualbox, `--name web` gives it a logical name, `nginx` is the name of the docker image to run
+   - `docker run -i -t ubuntu /bin/bash`: `-i` to keep STDIN open from the container, `-t` to assign a pseudo-tty to the container, together with `-i` provides an interactive shell with the container, `ubuntu` is the name of the docker image to run, and `/bin/bash` is the command that will be executed on container startup
  * Show running containers: `docker ps`
  * Show ports of a container: `docker port <container>`, e.g. `docker port web`. In the example above for running ngix
 ```bash
