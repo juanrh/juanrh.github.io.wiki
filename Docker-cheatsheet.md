@@ -32,7 +32,8 @@ boot2docker stop
 ### For `docker` used as client
 Note with Kitematic we don't have to handle the docker host anymore, but have to run the client using the "Docker CLI" button in the Kitematic GUI. 
 
- * `docker version`: minimum check that everything is working ok, as it checks the connection from client to server
+ * Check docker is running ok: `docker version`: minimum check that everything is working ok, as it checks the connection from client to server
+ * System info: `docker info`
  * Get IP of the docker server: `docker-machine env dev`, more on this [here](https://github.com/kitematic/kitematic/issues/345)
  * Launch a container: `docker run`. The new container appears in Kitematic
    - `docker run -d -P --name web nginx`: `-d` for a daemon container that runs in the background, `-P` to publish the ports to the host running virtualbox, `--name web` gives it a logical name, `nginx` is the name of the docker image to run
