@@ -17,7 +17,16 @@ An error occurred trying to connect: Get https://192.168.59.103:2376/v1.19/versi
 Now I'm trying **Kitematic** instead of boot2docker as suggested in the official installation instructions. Download [Kitematic](https://kitematic.com/download/), copy it to the Dock and run it. That creates a VirtualBox VM called "dev"
 
  - go to the Kitematic settings pressing the engine button at the bottom of the screen and select "Shut Down Linux VM on closing Kitematic". That shutdowns the VirtualBox VM when Kitematic is closed. That is important to be able to try our setting without trying to restart our computer, as otherwise Kitematic would leave the VM running all the time. That could be a good option when the devel environment is stabilized later
- - press "**Docker CLI**" at the bottom of the screen to launch a terminal where the `docker` command can be executed as a docker client to access the docker server running in the docker host 
+ - press "**Docker CLI**" at the bottom of the screen to launch a terminal where the `docker` command can be executed as a docker client to access the docker server running in the docker host. If we move the cursor up we can see that it just launches bash with some env variables like `DOCKER_HOST` set to suitable values
+
+```
+$ bash -c "export PATH='/Users/juanrh/Downloads/Kitematic (Beta).app/Contents/Resources/resources:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin' 
+  && clear 
+  && DOCKER_HOST=tcp://192.168.99.100:2376 
+     DOCKER_CERT_PATH=/Users/juanrh/.docker/machine/machines/dev 
+     DOCKER_TLS_VERIFY=1 /bin/bash"
+```
+
  - also note that we can use the virtual box setting to increase the resources (memory, cpu) for the VirtualBox VM for the Docker host. That VM is called "dev"
 
 ## Basic commands
