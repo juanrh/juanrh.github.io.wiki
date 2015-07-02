@@ -49,6 +49,7 @@ Note with Kitematic we don't have to handle the docker host anymore, but have to
    - `docker run -d -P --name web nginx`: `-d` for a daemon container that runs in the background, `-P` to publish the ports to the host running virtualbox, `--name web` gives it a logical name, `nginx` is the name of the docker image to run
    - `docker run -i -t ubuntu /bin/bash`: `-i` to keep STDIN open from the container, `-t` to assign a pseudo-tty to the container, together with `-i` provides an interactive shell with the container, `ubuntu` is the name of the docker image to run, and `/bin/bash` is the command that will be executed on container startup
  * Show running containers: `docker ps`
+ * Show all containers: `docker ps -a`
  * Show ports of a container: `docker port <container>`, e.g. `docker port web`. In the example above for running ngix
 ```bash
 bash-3.2$ docker port web
@@ -57,7 +58,8 @@ bash-3.2$ docker port web
 ```
    together with `docker-machine env dev` returning `DOCKER_HOST="tcp://192.168.99.100:2376"`, implies that nginx is serving http at ```http://192.168.99.100:32769/```
  * Stop a container: `docker stop <container>`, e.g. `docker stop web`. The status of the container changes in Kitematic
- * Delete a container: `docker rm <container>`, e.g. `docker rm web`. The container disappears from Kitematic
+ * Delete a container: `docker rm <container>`, e.g. `docker rm web`. The container disappears from Kitematic. A list of container ids can be passed 
+ * Delete image from local: `docker rmi <image id>`, use `docker images` to get the list of images
 
 ## References
 * https://docs.docker.com/installation/mac/
